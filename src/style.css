@@ -34,3 +34,8 @@ iframe{display:block;width:100%;height:100%;min-height:900px;border:0;background
 @media(max-width:850px){.login-page{grid-template-columns:1fr}.login-aside{min-height:38vh;padding:30px}.aside-copy{margin:35px 0 0}.aside-copy h2{font-size:48px}.aside-foot{display:none}.login-card{width:min(560px,100%);padding:38px 28px}.framebox{height:calc(100vh - 165px)}}
 @media(max-width:600px){.login-aside{min-height:32vh;padding:24px}.aside-copy{margin:26px 0 0}.aside-copy h2{font-size:36px}.aside-copy p{font-size:13px}.login-card{padding:28px 22px}.workspace{padding:0 12px 15px}.topbar{min-height:68px}.brandmark.small{width:40px;height:40px}.brand h1{font-size:14px}.brand p{font-size:9px}.user-area{gap:8px}.user-area span{max-width:110px;font-size:9px}.outline{padding:8px 10px}.modulebar{align-items:flex-start;flex-direction:column;margin:17px 0 11px}.modulebar h2{font-size:22px}.module-switch{width:100%}.module-switch button{flex:1;min-width:0;padding:10px 8px}.framebox{height:calc(100vh - 175px);min-height:600px}iframe{min-height:900px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* O módulo acompanha a altura real do conteúdo; a rolagem fica na página principal */
+.framebox{width:100%;height:auto!important;min-height:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#module-frame{display:block;width:100%;height:900px;min-height:0!important;overflow:hidden!important;border:0!important;background:transparent!important}
+.workspace{width:100%;max-width:none}
