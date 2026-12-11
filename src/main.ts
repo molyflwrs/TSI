@@ -12,7 +12,7 @@ type Lot = {
 };
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  app.innerHTML = `<main class="setup"><img src="./logo.webp" alt="Logo Sementes Maná"><h1>Sementes Maná</h1><p>Configure a conexão com o Supabase para iniciar.</p><p>Copie <code>.env.example</code> para <code>.env</code> e informe a URL do projeto e a chave pública (anon).</p></main>`;
+  app.innerHTML = `<main class="setup"><div class="brandmark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M31.8 7.5C19.1 7.8 9.5 13.2 9.5 23.1c0 5.1 3.4 8.7 8.2 8.7 9.1 0 14.1-11.1 14.1-24.3Z" fill="#D9E8B6"/><path d="M7.5 33c4.2-8.3 10.3-13.4 18.7-18.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div><h1>Sementes Maná</h1><p>Configure a conexão com o Supabase para iniciar.</p><p>Copie <code>.env.example</code> para <code>.env</code> e informe a URL do projeto e a chave pública (anon).</p></main>`;
   throw new Error('Configuração Supabase ausente.');
 }
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
