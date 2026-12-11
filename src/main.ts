@@ -83,7 +83,7 @@ function renderWorkspace(user: User) {
         <div class="user-area"><span>${escapeHtml(user.email ?? '')}</span><button id="logout" class="outline">Sair</button></div>
       </header>
       <section class="modulebar">
-        <div><p class="eyebrow">MÓDULO ACESSADO</p><h2>${moduleTitle}</h2></div>
+        <div><p class="eyebrow">MÓDULO ACESSADO</p><h2>TSI</h2></div>
         <nav class="module-switch" aria-label="Módulos">
           <button data-module="etiquetas" class="${currentModule==='etiquetas'?'selected':''}">Etiquetas</button>
           <button data-module="folhetos" class="${currentModule==='folhetos'?'selected':''}">Folhetos</button>
