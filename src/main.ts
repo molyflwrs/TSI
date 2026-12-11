@@ -29,7 +29,7 @@ function renderLogin(message = '') {
   app.innerHTML = `
     <main class="login-page">
       <section class="login-card">
-        <img class="login-logo" src="./logo.webp" alt="Logo Sementes Maná">
+        
         <p class="eyebrow">PLATAFORMA INTERNA</p>
         <h1>Sementes Maná</h1>
         <p class="muted">Acesse seu módulo de trabalho</p>
@@ -72,7 +72,7 @@ function renderWorkspace(user: User) {
   app.innerHTML = `
     <main class="workspace">
       <header class="topbar">
-        <div class="brand"><img src="./logo.webp" alt="Logo Sementes Maná"><div><h1>Sementes Maná</h1><p>Plataforma de emissão</p></div></div>
+        <div class="brand"><div class="brandmark small"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M31.8 7.5C19.1 7.8 9.5 13.2 9.5 23.1c0 5.1 3.4 8.7 8.2 8.7 9.1 0 14.1-11.1 14.1-24.3Z" fill="#D9E8B6"/><path d="M7.5 33c4.2-8.3 10.3-13.4 18.7-18.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><h1>Sementes Maná</h1><p>Plataforma de emissão</p></div></div>
         <div class="user-area"><span>${escapeHtml(user.email ?? '')}</span><button id="logout" class="outline">Sair</button></div>
       </header>
       <section class="modulebar">
