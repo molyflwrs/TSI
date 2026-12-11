@@ -90,7 +90,7 @@ function renderWorkspace(user: User) {
         </nav>
       </section>
       <section class="framebox">
-        <iframe id="module-frame" title="${moduleTitle}" src="./${currentModule}.html"></iframe>
+        <iframe id="module-frame" title="${moduleTitle}" src="./${currentModule}.html" scrolling="no"></iframe>
       </section>
       <footer>Sementes Maná · Sistema interno autenticado</footer>
     </main>`;
@@ -106,10 +106,30 @@ function renderWorkspace(user: User) {
     });
   });
   const frame = document.querySelector<HTMLIFrameElement>('#module-frame')!;
+  let frameResizeObserver: ResizeObserver | null = null;
+  const fitModuleFrame = () => {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      const height = Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight ?? 0);
+      frame.style.height = `${height + 12}px`;
+    } catch { /* same-origin module frame */ }
+  };
   frame.addEventListener('load', () => {
     frameReady = true;
     sendLots();
+    fitModuleFrame();
+    try {
+      const doc = frame.contentDocument;
+      if (doc?.body) {
+        frameResizeObserver?.disconnect();
+        frameResizeObserver = new ResizeObserver(fitModuleFrame);
+        frameResizeObserver.observe(doc.body);
+        if (doc.documentElement) frameResizeObserver.observe(doc.documentElement);
+      }
+    } catch { /* same-origin module frame */ }
   });
+  window.addEventListener('resize', fitModuleFrame);
   window.addEventListener('message', handleModuleMessage);
 }
 
